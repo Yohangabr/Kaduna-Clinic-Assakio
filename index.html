@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kauna Clinic Assakio</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      padding: 20px;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background-color: #fff;
+      padding: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      border-radius: 10px;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    form input, form textarea, form button {
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    form textarea {
+      grid-column: span 2;
+      resize: vertical;
+    }
+    form button {
+      grid-column: span 2;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    .record {
+      background-color: #e9ecef;
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 5px;
+    }
+    .record p {
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Kauna Clinic Assakio</h1>
+    <form id="patientForm">
+      <input type="text" name="name" placeholder="Full Name" required>
+      <input type="number" name="age" placeholder="Age" required>
+      <input type="text" name="gender" placeholder="Gender" required>
+      <input type="text" name="condition" placeholder="Condition/Diagnosis" required>
+      <input type="date" name="date" required>
+      <textarea name="notes" placeholder="Notes / Treatment Given"></textarea>
+      <button type="submit">Save Record</button>
+    </form>
+
+    <div id="records">
+      <h2>Saved Patient Records</h2>
+      <div id="recordList"></div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('patientForm');
+    const recordList = document.getElementById('recordList');
+
+    const records = [];
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+      const data = new FormData(form);
+      const entry = Object.fromEntries(data.entries());
+      records.push(entry);
+      renderRecords();
+      form.reset();
+    });
+
+    function renderRecords() {
+      recordList.innerHTML = '';
+      records.forEach((record, index) => {
+        const div = document.createElement('div');
+        div.className = 'record';
+        div.innerHTML = `
+          <p><strong>Name:</strong> ${record.name}</p>
+          <p><strong>Age:</strong> ${record.age}</p>
+          <p><strong>Gender:</strong> ${record.gender}</p>
+          <p><strong>Condition:</strong> ${record.condition}</p>
+          <p><strong>Date:</strong> ${record.date}</p>
+          <p><strong>Notes:</strong> ${record.notes}</p>
+        `;
+        recordList.appendChild(div);
+      });
+    }
+  </script>
+</body>
+</html>
